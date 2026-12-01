@@ -36,7 +36,7 @@ const RESUME: Record<'en' | 'pt', { title: string; entries: ResumeEntry[] }> = {
         period: '2018 – 2023',
         place: 'UFMG · Belo Horizonte',
         role: 'Bacharelado em Engenharia Elétrica',
-        desc: 'Na Universidade Federal de Minas Gerais, a engenharia elétrica me deu base sólida em matemática, sistemas embarcados e redes, e foi lá que descobri que queria construir software. Entre 2020 e 2021 fui bolsista de iniciação científica no Wireless Networks Lab (WiNet), apoiando uma linha de pesquisa sobre controle automático de redes Wi-Fi com aprendizado por reforço, guiado pela qualidade de experiência do usuário.',
+        desc: 'Na Universidade Federal de Minas Gerais, a engenharia elétrica me deu base sólida em matemática, sistemas embarcados e redes, e foi lá que descobri que queria construir software. Entre 2020 e 2021 fui bolsista de iniciação científica no Wireless Networks Lab (WiNet), apoiando uma linha de pesquisa sobre escalonamento de contêineres em nuvem (Kubernetes) guiado pela qualidade de experiência do usuário.',
       },
       {
         period: '2020 – 2022',
@@ -85,7 +85,7 @@ const RESUME: Record<'en' | 'pt', { title: string; entries: ResumeEntry[] }> = {
         period: '2018 – 2023',
         place: 'UFMG · Belo Horizonte',
         role: 'B.Eng. in Electrical Engineering',
-        desc: 'At the Federal University of Minas Gerais, electrical engineering gave me a solid foundation in math, embedded systems and networking, and it is where I realized I wanted to build software. From 2020 to 2021 I was an undergraduate research fellow at the Wireless Networks Lab (WiNet), supporting research on automatic Wi-Fi network control with reinforcement learning, driven by users\' quality of experience.',
+        desc: 'At the Federal University of Minas Gerais, electrical engineering gave me a solid foundation in math, embedded systems and networking, and it is where I realized I wanted to build software. From 2020 to 2021 I was an undergraduate research fellow at the Wireless Networks Lab (WiNet), supporting research on cloud container scheduling (Kubernetes) driven by users\' quality of experience.',
       },
       {
         period: '2020 – 2022',

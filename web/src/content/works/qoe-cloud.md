@@ -1,24 +1,24 @@
 ---
-title: Controle de redes Wi-Fi com aprendizado por reforço
+title: Escalonamento de contêineres orientado a QoE
 year: 2020 – 2021
-banner: /works/qoe-cloud/cover.png
-bannerFit: contain
 role: Pesquisador de iniciação científica · WiNet / UFMG
-tags: [Pesquisa, Aprendizado por reforço, SDN, QoE, Redes sem fio]
-link: https://doi.org/10.1016/j.comcom.2020.02.032
-linkLabel: Ler o artigo do laboratório
+tags: [Pesquisa, Kubernetes, Computação em nuvem, QoE, Streaming de vídeo]
+link: https://ieeexplore.ieee.org/document/9463920
+linkLabel: Ler o artigo no IEEE Xplore
 ---
 
-Entre 2020 e 2021 fui bolsista de iniciação científica no **Wireless Networks Lab (WiNet)** da UFMG, numa linha de pesquisa sobre gerenciamento automático de redes guiado pela **qualidade de experiência (QoE)**, ou seja, pelo que o usuário de fato percebe, e não só por métricas de infraestrutura.
+Entre 2020 e 2021 fui bolsista de iniciação científica no **Wireless Networks Lab (WiNet)** da UFMG, numa linha de pesquisa sobre gerenciamento de nuvem guiado pela **qualidade de experiência (QoE)**, ou seja, pelo que o usuário de fato percebe, e não só por métricas de infraestrutura (QoS).
 
 ## A pesquisa
 
-Redes Wi-Fi domésticas são instáveis e geridas por pessoas sem conhecimento técnico, e os provedores não conseguem ajustar manualmente milhares de roteadores. A abordagem do laboratório combina **redes definidas por software (SDN)** e **aprendizado por reforço** num laço de controle que escolhe automaticamente a potência de transmissão e o canal de cada ponto de acesso, usando como recompensa a qualidade de experiência prevista na navegação web.
+Provedores de nuvem costumam definir seus objetivos de nível de serviço (SLOs) com métricas de QoS, como CPU, memória e latência, que pouco dizem sobre a experiência real de quem usa o serviço. A proposta do laboratório foi uma **extensão do escalonador do Kubernetes** com **reescalonamento de recursos** que incorpora métricas de QoE diretamente nos SLOs.
 
-O principal resultado dessa linha foi publicado na revista *Computer Communications* (Elsevier, 2020) como **"Wireless control using reinforcement learning for practical web QoE"**, de Henrique D. Moura, Daniel F. Macedo e Marcos A. M. Vieira. No melhor cenário, o controle elevou a nota de experiência em até **167%** e deixou o carregamento de sites pesados até **6,6 vezes** mais rápido.
+Como prova de conceito, a arquitetura foi avaliada com a métrica de QoE do padrão **ITU-T P.1203**, em serviços de **streaming de vídeo** rodando lado a lado com outros serviços no mesmo cluster.
+
+O resultado foi publicado no **IFIP/IEEE International Symposium on Integrated Network Management (IM 2021)** como **"QoE-Aware Container Scheduler for Co-located Cloud Environments"**, de Marcos Carvalho e Daniel F. Macedo. O escalonador melhorou a QoE média em **50%** em relação a outros escalonadores, o reescalonamento de recursos elevou a QoE média em **135%**, e a arquitetura eliminou por completo o superprovisionamento.
 
 ## O que eu fiz
 
-Meu trabalho no laboratório foi de apoio à pesquisa nessa linha. Fiz revisão bibliográfica sobre controle de redes, orquestração de serviços e métricas de qualidade de experiência, ajudei a modelar o comportamento dos serviços usados nos testes, analisei métricas de desempenho da rede e dei suporte à preparação e execução de experimentos. Foi meu primeiro contato com pesquisa científica e com aprendizado de máquina aplicado a sistemas reais.
+Meu trabalho no laboratório foi de apoio à pesquisa nessa linha. Fiz revisão bibliográfica sobre orquestração de contêineres, gerenciamento de recursos em nuvem e métricas de qualidade de experiência, ajudei a modelar o comportamento dos serviços usados nos testes, analisei métricas de desempenho e dei suporte à preparação e execução de experimentos. Foi meu primeiro contato com pesquisa científica e com infraestrutura de nuvem em escala.
 
-**Áreas:** redes sem fio · SDN · aprendizado por reforço · QoE · análise de desempenho
+**Áreas:** computação em nuvem · Kubernetes · QoE · streaming de vídeo · análise de desempenho
