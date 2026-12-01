@@ -923,40 +923,6 @@ canvas {
   text-align: left;
 }
 
-/* 小横图：右侧错落（align-self 右对齐 + 内缩留白），不抢主体 */
-.wk-card-cover {
-  position: relative;
-  flex: none;
-  align-self: flex-end;
-  width: clamp(160px, 22vw, 240px);
-  margin-right: clamp(12px, 6%, 80px);
-  aspect-ratio: 3 / 2;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-.wk-card-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.wk-card-cover-ph {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(120% 120% at 30% 25%, rgba(var(--surface2-rgb), 0.5), rgba(var(--surface-rgb), 0.98));
-}
-.wk-card-cover-no {
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
-  font-size: clamp(40px, 7vw, 88px);
-  font-weight: 600;
-  line-height: 1;
-  color: rgba(var(--ink-rgb), 0.16);
-}
-
 .wk-card-head {
   flex: none;
 }
@@ -1545,16 +1511,33 @@ canvas {
 @media (max-width: 640px) {
   /* 3) 时间轴文案可读性：每条履历文字落在一块圆角深色半透卡片（tl-body）上，
         与明亮杂乱的 3D 背景清晰分离；标题不在卡片内，单独加紧贴字缘的 1px 暗描边。 */
-  .tl-body {
-    background: rgba(var(--deep-rgb), 0.4);
-    border-radius: 16px;
-    padding: 20px 22px;
-  }
   .resume-title {
     text-shadow: 0 0 1px rgba(var(--shadow-rgb), 0.9), 0 1px 2px rgba(var(--shadow-rgb), 0.6);
   }
 
-  /* 移动端文案满屏呈现，右侧磨砂玻璃轨无意义（只会糊掉半屏背景）：隐藏 */
+  /* Celular: o mesmo vidro fosco da versão web, mas preso ao texto de cada entrada. A faixa
+     acompanha o bloco ao rolar, vai de borda a borda da tela e some suavemente em cima e embaixo;
+     os adesivos acima e abaixo do texto continuam nítidos. (A .timeline tem 90vw e margem
+     direita de 6vw; o texto começa 34px depois da linha do tempo.) */
+  .tl-body {
+    position: relative;
+  }
+  .tl-body::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -56px;
+    bottom: -56px;
+    left: calc(-4vw - 34px);
+    right: -6vw;
+    pointer-events: none;
+    background: rgba(var(--deep-rgb), 0.35);
+    backdrop-filter: blur(18px) saturate(1.1);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+    mask: linear-gradient(to bottom, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  }
+  /* O vidro fixo da direita não faz sentido no celular (o texto ocupa a largura toda) */
   .glass-rail {
     display: none;
   }
@@ -1771,11 +1754,8 @@ canvas {
   place-items: center;
 }
 
-/* Telas baixas (notebooks): capa do bloco menor para o card caber com folga */
+/* Telas baixas (notebooks): menos respiro no topo do bloco */
 @media (max-height: 860px) and (min-width: 641px) {
-  .wk-card-cover {
-    width: clamp(120px, 15vw, 170px);
-  }
   .wk-card {
     padding-top: clamp(56px, 9vh, 90px);
   }

@@ -1,0 +1,12 @@
+qoe-research
+vitoria
+oza-rock
+full-stack
+ai-vision
+api-first
+tests-pass
+clean-code
+async-await
+remote-mode
+data-driven
+merged

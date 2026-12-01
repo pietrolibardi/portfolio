@@ -12,7 +12,12 @@ import { useTheme, SCENE_COLORS } from '../theme'
 
 const POINTS = FOCUS_POINTS as readonly string[]
 const M = POINTS.length
-const NODE_LINE = 0.3 // mesma referência da cena original: topo da entrada a 30% da tela
+const IS_MOBILE =
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(pointer: coarse)').matches === true || window.innerWidth <= 640)
+// Linha de referência: a câmera chega à etapa quando o topo da entrada passa por ela.
+// No celular fica mais baixa: os adesivos ocupam a metade de cima e o texto começa abaixo deles.
+const NODE_LINE = IS_MOBILE ? 0.56 : 0.3
 const DWELL = 0.35 // pausa da câmera em cada etapa (0 = sem pausa)
 
 const STICKER_WIDTH = 1.7
@@ -26,37 +31,72 @@ interface StickerDef {
   id: string
   pos: V3
   rot?: number // inclinação em graus (eixo Z)
+  scale?: number // multiplica STICKER_WIDTH
+  hero?: boolean // só na abertura: some (encolhe e sobe) conforme a página rola
+  // Posição no celular (tela estreita e alta), quando diferente da desktop. Os adesivos da
+  // abertura ficam fora do enquadramento da primeira etapa: como na web, a câmera passa por
+  // eles ao avançar e eles saem pelas bordas da tela.
+  mpos?: V3
 }
 
-// Posições no mundo. Os grupos ficam próximos para a câmera enquadrar cada etapa.
+// Posições no mundo.
+// Abertura: o retrato e alguns adesivos soltos ficam na frente, preenchendo a faixa central
+// (sem ocupar a base da tela, onde fica o texto). As etapas da trajetória formam um caminho
+// sinuoso que se afasta em profundidade atrás do retrato: ao rolar, a câmera avança por ele,
+// passando por cada grupo em vez de girar em volta do texto.
+const STAGE_CENTERS: V3[] = [
+  [-3.6, 1.6, -5], // 1 · UFMG
+  [3.4, 2.2, -11], // 2 · Estágios
+  [-3.0, 2.8, -17], // 3 · JJ4tech
+  [3.2, 1.4, -23], // 4 · Base2
+  [-2.4, 2.4, -29], // 5 · Vixteam
+]
+const at = (stage: number, dx: number, dy: number, dz: number): V3 => {
+  const c = STAGE_CENTERS[stage]
+  return [c[0] + dx, c[1] + dy, c[2] + dz]
+}
+
 const STICKERS: StickerDef[] = [
+  // Abertura · retrato em destaque, centralizado acima do título "Sobre o Pietro"
+  { id: 'avatar', pos: [0, 1.55, 0.6], rot: -4, scale: 1.45, hero: true },
+  // Abertura · adesivos soltos na frente, em volta do retrato (acima da linha do título)
+  { id: 'topicrate', pos: [-3.4, 3.5, 1.6], mpos: [-1.5, 4.3, 1.6], rot: 6, scale: 0.78 },
+  { id: 'remote-mode', pos: [3.4, 3.8, 1.4], mpos: [1.5, 4.6, 1.4], rot: 9, scale: 0.78 },
+  { id: 'oza-rock', pos: [-4.7, 0.7, 2.0], mpos: [2.5, 0.9, 2.0], rot: -6, scale: 0.78 },
+  { id: 'coffee', pos: [4.5, 0.9, 2.2], mpos: [2.4, 2.3, 2.2], rot: -8, scale: 0.78 },
+  { id: 'ship-it', pos: [3.0, 2.0, 1.4], mpos: [-2.2, 6.4, -1.2], rot: -4, scale: 0.78 },
+  // Abertura · camada do meio (um pouco desfocada), entre a frente e o caminho das etapas
+  { id: 'full-stack', pos: [-1.7, 4.5, -2.5], mpos: [0.1, 6.6, -2.5], rot: -7 },
+  { id: 'api-first', pos: [-6.6, 2.6, -2], rot: 8 },
+  { id: 'merged', pos: [6.8, 2.8, -2], mpos: [2.5, 6.8, -2.5], rot: -6 },
   // Etapa 1 · UFMG
-  { id: 'ufmg', pos: [-5.4, 2.4, -1.2], rot: 8 },
-  { id: 'wifi-research', pos: [-3.5, 3.3, -1.6], rot: -6 },
-  { id: 'stm32', pos: [-6.4, 0.6, -1.8], rot: -10 },
+  { id: 'ufmg', pos: at(0, 0.5, 0.1, 0.2), rot: 8 },
+  { id: 'qoe-research', pos: at(0, -0.1, 1.6, -0.9), rot: -6 },
+  { id: 'stm32', pos: at(0, -0.9, -1.4, -0.5), rot: -10 },
   // Etapa 2 · Estágios
-  { id: 'parafuso', pos: [-5.0, -0.9, 0.2], rot: 6 },
-  { id: 'angular', pos: [-5.7, -2.5, -0.4], rot: -8 },
+  { id: 'parafuso', pos: at(1, -0.5, 0.8, 0.3), rot: 6 },
+  { id: 'angular', pos: at(1, 0.6, -0.9, -0.6), rot: -8 },
   // Etapa 3 · JJ4tech
-  { id: 'instant-pay', pos: [-0.4, 3.5, 0.4], rot: -5 },
-  { id: 'cloud', pos: [1.6, 2.7, -0.4], rot: 7 },
+  { id: 'instant-pay', pos: at(2, -0.4, 0.9, 0.3), rot: -5 },
+  { id: 'cloud', pos: at(2, 0.6, -0.8, -0.5), rot: 7 },
   // Etapa 4 · Base2
-  { id: 'bug-hunter', pos: [3.9, 1.4, 0.2], rot: -7 },
-  { id: 'pode-morar', pos: [5.4, 2.9, -0.6], rot: 5 },
+  { id: 'bug-hunter', pos: at(3, -0.5, 0.8, 0.2), rot: -7 },
+  { id: 'pode-morar', pos: at(3, 0.6, -0.9, -0.6), rot: 5 },
   // Etapa 5 · Vixteam
-  { id: 'safety-tower', pos: [5.3, -1.7, 0.6], rot: 6 },
-  { id: 'csharp', pos: [6.3, 0.7, -0.2], rot: -9 },
-  // Ao fundo. TopicRate, OZA, Ship it e Coffee ficam fora do enquadramento da abertura (só aparecem nas transições)
-  { id: 'topicrate', pos: [14, 0.5, -6], rot: 4 },
-  { id: 'oza-rock', pos: [-14, 1.2, -6], rot: -6 },
-  { id: 'vitoria', pos: [4.3, 5.4, -5.5], rot: 9 },
-  { id: 'ship-it', pos: [14, 3.2, -6], rot: -4 },
-  { id: 'coffee', pos: [-14, -1.8, -6], rot: 7 },
+  { id: 'safety-tower', pos: at(4, -0.4, 0.9, 0.4), rot: 6 },
+  { id: 'csharp', pos: at(4, 0.6, -0.8, -0.5), rot: -9 },
+  // Uma camada atrás de cada grupo, deslocada para a esquerda da tela: no zoom aparece
+  // desfocada atrás do grupo, dando profundidade (não entra no enquadramento da etapa)
+  { id: 'data-driven', pos: at(0, -1.9, 1.7, -3.2), rot: 7 },
+  { id: 'clean-code', pos: at(1, -1.3, -1.4, -0.9), rot: -6 },
+  { id: 'async-await', pos: at(2, -1.3, -1.4, -0.9), rot: 5 },
+  { id: 'tests-pass', pos: at(3, -0.9, 1.9, -3.2), rot: -8 },
+  { id: 'ai-vision', pos: at(4, -1.3, -1.4, -0.9), rot: 6 },
 ]
 
 // Quais adesivos cada entrada da trajetória enquadra (mesma ordem de Resume.tsx)
 const STAGES: string[][] = [
-  ['ufmg', 'wifi-research', 'stm32'],
+  ['ufmg', 'qoe-research', 'stm32'],
   ['parafuso', 'angular'],
   ['instant-pay', 'cloud'],
   ['bug-hunter', 'pode-morar'],
@@ -79,13 +119,16 @@ const centroid = (ids: string[]) => {
   return v.divideScalar(ids.length)
 }
 
+// De onde a câmera olha cada etapa: alterna levemente de lado a cada grupo,
+// acompanhando o caminho sinuoso (o movimento fica contínuo, como um voo para a frente)
 const STAGE_DIRS: V3[] = [
-  [-0.15, 0.05, 1],
-  [-0.1, -0.05, 1],
-  [0, 0.08, 1],
-  [0.12, 0.04, 1],
-  [0.15, -0.04, 1],
+  [0.16, 0.08, 1],
+  [-0.2, -0.04, 1],
+  [0.18, 0.1, 1],
+  [-0.2, 0.02, 1],
+  [0.16, -0.06, 1],
 ]
+const STAGE_DIST = [6.6, 6.4, 6.6, 6.4, 6.6]
 
 // Abertura: foco nos adesivos da frente (z≈0); os do fundo viram bokeh atrás do título
 const HERO: Pose = {
@@ -93,15 +136,17 @@ const HERO: Pose = {
   dir: new THREE.Vector3(0, 0, 1),
   dist: 15,
   shift: 0,
-  // Abertura: adesivos nítidos, posicionados em volta da área do texto (que fica livre)
-  bokeh: 2.5,
-  range: 6,
-  pull: 0,
+  // Abertura: o foco vai para a camada da frente (retrato e adesivos soltos, z≈0.6–2.2),
+  // mantendo nítidos o brilho e a purpurina; o caminho das etapas ao fundo vira bokeh suave
+  bokeh: 2.2,
+  range: 5,
+  pull: 2,
 }
+// Projetos: recua e mostra o caminho inteiro ao fundo (fica atrás do véu da seção)
 const WORKS: Pose = {
-  target: new THREE.Vector3(0.5, 0.4, -3),
-  dir: new THREE.Vector3(0.25, 0.1, 1).normalize(),
-  dist: 12,
+  target: new THREE.Vector3(0, 1.8, -17),
+  dir: new THREE.Vector3(0.15, 0.1, 1).normalize(),
+  dist: 26,
   shift: 0,
   bokeh: 4,
   range: 3,
@@ -110,7 +155,7 @@ const WORKS: Pose = {
 const STAGE_POSES: Pose[] = STAGES.map((ids, i) => ({
   target: centroid(ids),
   dir: new THREE.Vector3(...(STAGE_DIRS[i] || [0, 0, 1])).normalize(),
-  dist: 7.2,
+  dist: STAGE_DIST[i] ?? 7.2,
   shift: 0.2,
   bokeh: 5,
   range: 3.2, // largo o bastante para o grupo inteiro (mesmo inclinado e flutuando) ficar nítido
@@ -160,7 +205,7 @@ const frag = /* glsl */ `
     float lum = dot(base, vec3(0.299, 0.587, 0.114));
     float mask = smoothstep(0.72, 0.93, lum); // só o quase-branco: borda e fundos creme
 
-    float phase = vUv.x * 0.9 + vUv.y * 0.6 + (1.0 - ndv) * 2.5 + uTilt.x * 1.4 + uTilt.y * 0.9;
+    float phase = vUv.x * 1.6 + vUv.y * 1.1 + (1.0 - ndv) * 3.0 + uTilt.x * 1.8 + uTilt.y * 1.2;
     vec3 rainbow = pal(phase);
 
     // Faixa de brilho diagonal que corre conforme o adesivo inclina
@@ -172,9 +217,9 @@ const frag = /* glsl */ `
     float sp = step(0.986, hash(g)) * (0.5 + 0.5 * sin(uTime * 3.0 + hash(g + 1.3) * 20.0));
 
     vec3 col = base;
-    col = mix(col, col * 0.8 + rainbow * 0.35, mask * uHolo * 0.6);
+    col = mix(col, col * 0.78 + rainbow * 0.42, mask * uHolo * 0.7);
     col += rainbow * 0.03 * uHolo;
-    col += vec3(1.0) * glare * 0.35 * (0.25 + 0.75 * mask) * uHolo;
+    col += vec3(1.0) * glare * 0.42 * (0.25 + 0.75 * mask) * uHolo;
     col += vec3(sp) * mask * 0.45 * uHolo;
     col *= 0.93 + 0.07 * ndv;
 
@@ -207,8 +252,8 @@ function Sticker({
   const group = useRef<THREE.Group>(null)
   const img: any = tex.image
   const aspect = img && img.width ? img.height / img.width : 1
-  const w = STICKER_WIDTH
-  const h = STICKER_WIDTH * aspect
+  const w = STICKER_WIDTH * (def.scale ?? 1)
+  const h = w * aspect
 
   const uniforms = useMemo(
     () => ({
@@ -222,6 +267,7 @@ function Sticker({
   )
   const shadowUniforms = useMemo(() => ({ map: { value: tex }, uBend: { value: BEND } }), [tex])
 
+  const base = IS_MOBILE && def.mpos ? def.mpos : def.pos
   const phase = index * 1.37
   const baseRot = THREE.MathUtils.degToRad(def.rot ?? 0)
   const tilt = useRef({ x: 0, y: 0 })
@@ -230,11 +276,20 @@ function Sticker({
     const g = group.current
     if (!g) return
     const t = clock.elapsedTime
+    // Adesivo da abertura: acompanha o título, encolhe e sobe até sumir ao rolar
+    let lift = 0
+    if (def.hero) {
+      const p = THREE.MathUtils.clamp(window.scrollY / (window.innerHeight * 0.6), 0, 1)
+      const e = THREE.MathUtils.smoothstep(p, 0, 1)
+      lift = e * 1.6
+      g.scale.setScalar(Math.max(1 - e, 0.0001))
+      g.visible = e < 0.999
+    }
     // Flutuação
     g.position.set(
-      def.pos[0] + Math.sin(t * 0.5 + phase) * 0.05,
-      def.pos[1] + Math.sin(t * 0.8 + phase) * 0.12,
-      def.pos[2]
+      base[0] + Math.sin(t * 0.5 + phase) * 0.05,
+      base[1] + Math.sin(t * 0.8 + phase) * 0.12 + lift,
+      base[2]
     )
     // Inclina na direção do mouse + leve balanço próprio
     const k = 1 - Math.pow(0.04, dt)
@@ -248,7 +303,7 @@ function Sticker({
   })
 
   return (
-    <group ref={group} position={def.pos}>
+    <group ref={group} position={base}>
       <mesh position={[0.07, -0.09, -0.06]}>
         <planeGeometry args={[w, h, 16, 1]} />
         <shaderMaterial
@@ -330,10 +385,7 @@ function Rig({
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const anchorEls = useRef<(Element | null)[] | null>(null)
   const galleryEl = useRef<HTMLElement | null>(null)
-  const isMobile = useRef(
-    typeof window !== 'undefined' &&
-      (window.matchMedia?.('(pointer: coarse)').matches === true || window.innerWidth <= 640)
-  )
+  const isMobile = useRef(IS_MOBILE)
 
   const cur = useRef({
     target: HERO.target.clone(),
@@ -433,9 +485,19 @@ function Rig({
       range = THREE.MathUtils.lerp(range, WORKS.range, we)
       pull = THREE.MathUtils.lerp(pull, WORKS.pull, we)
     }
+    // Peso das etapas: 0 na abertura e nos projetos, 1 durante a trajetória
+    const stageW = THREE.MathUtils.clamp(s + 1, 0, 1) * (1 - w)
+    let lift = 0
     if (isMobile.current) {
-      dist *= 1.3
+      // Celular: sem deslocamento lateral; nas etapas a câmera recua para o grupo caber na largura
+      // e mira abaixo dele, deixando os adesivos na metade de cima (o texto fica na de baixo)
+      dist *= THREE.MathUtils.lerp(1.3, 1.95, stageW)
       shift = 0
+      lift = 0.11 * stageW
+    } else {
+      // Telas mais estreitas que 16:10: afasta a câmera nas etapas para o grupo não cair sob o texto
+      const narrow = THREE.MathUtils.clamp(1.6 / camera.aspect, 1, 1.35)
+      dist *= 1 + (narrow - 1) * THREE.MathUtils.clamp(s + 1, 0, 1) * (1 - w)
     }
 
     // 4) Leve órbita com o mouse
@@ -450,6 +512,7 @@ function Rig({
     // Olha um pouco à direita do alvo → os adesivos ficam à esquerda, o texto à direita
     tmp.right.crossVectors(tmp.up, tmp.dir).normalize()
     tmp.look.copy(tmp.target).addScaledVector(tmp.right, shift * dist)
+    tmp.look.y -= lift * dist
 
     // 5) Suaviza e aplica
     const a = 1 - Math.pow(0.08, dt)

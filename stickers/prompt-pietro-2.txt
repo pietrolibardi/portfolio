@@ -1,0 +1,19 @@
+A sticker sheet of 12 die-cut stickers arranged in a perfect grid of 3 rows and
+4 columns with even gaps, on a solid uniform magenta background (#FF00FF).
+Style: bold funky retro pop-art sticker pack — anthropomorphic objects with
+googly eyes, cheeky expressions and lots of attitude; chunky rounded bold
+uppercase typography, arced or stacked, integrated into the sticker design;
+badge shapes vary between stickers (circle, starburst, rounded rectangle,
+pennant flag, organic blob); limited retro palette of cream, tomato red, mustard
+yellow, teal green, cobalt blue and black, thick black outlines, thick white
+die-cut border around every sticker; flat colors with subtle vintage grain, no
+gradients, no realistic shading. No official logos or brand marks.
+All words must be spelled EXACTLY as given, in chunky bold uppercase letters.
+
+Grid order, strictly row by row, left to right:
+Row 1: a cheerful cargo shipping container with a video play-button screen as its face, conducting a tiny orchestra of smaller containers with a baton, text "HAPPY USERS"; a smiling pot of seafood stew (clay pot) wearing sunglasses next to a tiny lighthouse and a beach, text "VITORIA ES"; a proud polished granite slab shaped like a browser window, flexing its arms, text "GRANITE PORTAL"; a tall stack of pancakes where each layer is a different color and curly-brace syrup drips from the top, text "FULL STACK".
+Row 2: a security camera with a big friendly robot eye scanning a yellow hard hat, text "AI VISION"; a power plug and a wall socket giving each other a high five, text "API FIRST"; a green check mark doing a victory dance with confetti, text "TESTS PASS"; a broom sweeping away messy tangled wires and leaving neat curly braces behind, text "CLEAN CODE".
+Row 3: an hourglass relaxing in a hammock sipping a drink, text "ASYNC AWAIT"; a laptop lounging in a beach chair under a palm tree, text "REMOTE MODE"; a bar chart with a little steering wheel driving down a road, text "DATA DRIVEN"; a merge arrow tying two ropes together with a big smile, text "MERGED".
+
+Stickers must not overlap or touch each other, all fully inside the canvas with
+clear margins. No watermark, no grid lines, no extra text beyond the given words.

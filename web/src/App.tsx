@@ -27,13 +27,13 @@ const COPY = {
   en: {
     title: 'About Pietro',
     paragraphs: [
-      "Senior full-stack developer from Vitória, Brazil, and an electrical engineer from UFMG. I build products that run at scale, from FedNow instant payments to computer-vision safety for ArcelorMittal, using C#/.NET, Node.js, Angular and React on AWS and Azure.",
+      "Senior full-stack developer from Brazil and an electrical engineer from UFMG. I build products that run at scale, from FedNow instant payments to computer-vision safety for ArcelorMittal, using C#/.NET, Node.js, Angular and React on AWS and Azure.",
     ],
   },
   pt: {
     title: 'Sobre o Pietro',
     paragraphs: [
-      'Desenvolvedor full-stack sênior de Vitória, engenheiro eletricista pela UFMG. Construo produtos que rodam em escala, de pagamentos instantâneos para o FedNow à segurança industrial com visão computacional para a ArcelorMittal, com C#/.NET, Node.js, Angular e React em AWS e Azure.',
+      'Desenvolvedor full-stack sênior brasileiro, engenheiro eletricista pela UFMG. Construo produtos que rodam em escala, de pagamentos instantâneos para o FedNow à segurança industrial com visão computacional para a ArcelorMittal, com C#/.NET, Node.js, Angular e React em AWS e Azure.',
     ],
   },
 }
@@ -53,7 +53,7 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
   // 视差：标题上升更快、字距随滚动拉开；正文上升慢一点
   const titleY = useTransform(scrollYProgress, [0, 1], [0, -96])
   const bodyY = useTransform(scrollYProgress, [0, 1], [0, -52])
-  const titleSpacing = useTransform(scrollYProgress, [0, 1], ['0.01em', '0.42em'])
+  const titleSpacing =useTransform(scrollYProgress, [0, 1], ['0.01em', '0.42em'])
   return (
     <section className="hero">
       <motion.div
@@ -203,7 +203,7 @@ export default function App() {
         </div>
         <div className="hero-meta hm-tr">Portfolio — 2026</div>
         <div className="hero-meta hm-bl">C# · Angular · Cloud</div>
-        <div className="hero-meta hm-right">Vitória · Brasil</div>
+        <div className="hero-meta hm-right">Brasil</div>
       </motion.div>
 
 

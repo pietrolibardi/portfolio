@@ -162,14 +162,6 @@ export const WORKS: Record<'pt' | 'en', WorksLang> = {
   },
 }
 
-// Capa de cada bloco (miniatura do card). Sem imagem, o card usa o número com gradiente.
-const W = `${import.meta.env.BASE_URL}works/`
-export const SECTION_COVERS: Record<string, string> = {
-  production: `${W}safety-tower/banner.jpg`,
-  own: `${W}topicrate/banner.jpg`,
-  energy: `${W}parafuso-inteligente/banner.jpg`,
-}
-
 // 统计一个板块的作品数（items 或 groups 求和），用于索引行 hover 显示
 export function sectionCount(section: WorkSection): number {
   if (section.items) return section.items.length
