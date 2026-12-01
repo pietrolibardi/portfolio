@@ -1,0 +1,19 @@
+A sticker sheet of 16 die-cut stickers arranged in a perfect 4x4 grid with
+even gaps, on a solid uniform magenta background (#FF00FF). Style: bold funky
+retro pop-art sticker pack — anthropomorphic objects with googly eyes, cheeky
+expressions and lots of attitude; chunky rounded bold uppercase typography,
+arced or stacked, integrated into the sticker design; badge shapes vary between
+stickers (circle, starburst, rounded rectangle, pennant flag, organic blob);
+limited retro palette of cream, tomato red, mustard yellow, teal green, cobalt
+blue and black, thick black outlines, thick white die-cut border around every
+sticker; flat colors with subtle vintage grain, no gradients, no realistic shading.
+All words must be spelled EXACTLY as given, in chunky bold uppercase letters.
+
+Grid order, strictly row by row, left to right:
+Row 1: a pair of curly braces with a smug face holding a sharp sign like a sword, text "C# MODE"; a red shield-shaped mascot typing on a tiny keyboard, text "NG SERVE"; a fluffy cloud wearing sunglasses and lounging, text "IN THE CLOUD"; a lightning bolt with little wings carrying a coin and sprinting, text "INSTANT PAY".
+Row 2: a lighthouse watchtower whose lamp is a big camera eye scanning around, text "SAFETY FIRST"; a graduation cap with a smiling face balancing a tiny circuit board, text "UFMG ENG"; a cozy little house holding a big golden key, text "HOME SWEET HOME"; a magnifying glass catching a panicking bug, text "BUG HUNTER".
+Row 3: a screw with a padlock face refusing a scared screwdriver, text "NO SCREWDRIVER"; a polished granite rock flexing its arms, text "ROCK SOLID"; a proud star holding up a five-star rating card, text "5 STARS"; a Wi-Fi router with antennas and a tiny robot brain on top, text "SMART WI-FI".
+Row 4: a microchip with tiny legs lifting a dumbbell, text "BARE METAL"; a steaming coffee cup with tired but happy eyes, text "COFFEE DRIVEN"; a palm tree in sunglasses on a sunny beach, text "VIX VIBES"; a rocket blasting off from an open laptop, text "SHIP IT".
+
+Stickers must not overlap or touch each other, all fully inside the canvas with
+clear margins. No watermark, no grid lines, no extra text beyond the given words.

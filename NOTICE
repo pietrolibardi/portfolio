@@ -1,0 +1,30 @@
+# NOTICE
+
+## Código
+
+O código deste repositório é derivado do projeto open source
+[sen-3d-resume](https://github.com/dayinji/sen-3d-resume), de Sen Zheng,
+distribuído sob a licença MIT (veja `LICENSE`, que mantém o aviso de copyright original).
+As modificações (cena de adesivos holográficos, tema claro/escuro, conteúdo e layout)
+também estão sob MIT.
+
+O conteúdo pessoal do projeto original (modelo 3D, arquivo do Blender, logos, textos e
+dados de currículo) foi removido e não faz parte deste repositório.
+
+## Conteúdo pessoal (não coberto pela MIT)
+
+Os itens abaixo são © 2026 Pietro Zanetti, todos os direitos reservados:
+
+- Textos de apresentação, trajetória e descrições de projetos
+  (`web/src/App.tsx`, `web/src/ui/Resume.tsx`, `web/src/data/works.ts`, `web/src/content/works/*.md`).
+- Arte dos adesivos (`stickers/`, `web/public/stickers/`).
+
+## Imagens de terceiros
+
+As imagens em `web/public/works/` são capturas de tela dos sites dos respectivos produtos e
+empresas, e a capa em `web/public/works/qoe-cloud/` é da revista *Computer Communications*
+(Elsevier). Pertencem aos seus donos e aparecem aqui apenas para ilustrar o portfólio.
+
+## Fontes
+
+`web/public/fonts/`: Cormorant Upright e Mansalva (Google Fonts, SIL Open Font License).
