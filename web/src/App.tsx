@@ -27,15 +27,13 @@ const COPY = {
   en: {
     title: 'About Pietro',
     paragraphs: [
-      "I'm Pietro, a senior full-stack developer from Vitória, Brazil, trained as an electrical engineer at UFMG. Over the past few years I've built products that run in production at scale: instant payments connecting U.S. banks to the Federal Reserve's FedNow, an AI-powered test management SaaS, the customer portal of Brazil's largest homebuilder and, today, a computer-vision safety platform for ArcelorMittal.",
-      'I work end to end, from C#/.NET, Node.js and microservices on the backend to Angular, React and React Native on the front end, on AWS and Azure. I like owning a problem from idea to production, which is why I also build my own products, like TopicRate.',
+      "Senior full-stack developer from Vitória, Brazil, and an electrical engineer from UFMG. I build products that run at scale, from FedNow instant payments to computer-vision safety for ArcelorMittal, using C#/.NET, Node.js, Angular and React on AWS and Azure.",
     ],
   },
   pt: {
     title: 'Sobre o Pietro',
     paragraphs: [
-      'Sou o Pietro, desenvolvedor full-stack sênior de Vitória, formado em Engenharia Elétrica pela UFMG. Nos últimos anos construí produtos que rodam em produção e em escala: pagamentos instantâneos que conectam bancos americanos ao FedNow, do Federal Reserve, um SaaS de gestão de testes com IA, o portal de clientes da maior construtora do Brasil e, hoje, uma plataforma de segurança industrial com visão computacional para a ArcelorMittal.',
-      'Trabalho de ponta a ponta, de C#/.NET, Node.js e microsserviços no backend a Angular, React e React Native no front-end, em AWS e Azure. Gosto de assumir um problema da ideia até a produção, e por isso também crio meus próprios produtos, como o TopicRate.',
+      'Desenvolvedor full-stack sênior de Vitória, engenheiro eletricista pela UFMG. Construo produtos que rodam em escala, de pagamentos instantâneos para o FedNow à segurança industrial com visão computacional para a ArcelorMittal, com C#/.NET, Node.js, Angular e React em AWS e Azure.',
     ],
   },
 }
@@ -127,8 +125,8 @@ export default function App() {
     offset: ['start end', 'start center'],
   })
   // Véu da seção de projetos: cor vem do tema (CSS), a rolagem só controla a opacidade
-  const fogOpacity = useTransform(worksProgress, [0, 1], [0, 0.41])
-  const fogBlur = useTransform(worksProgress, [0, 1], ['blur(0px)', 'blur(10px)'])
+  // Véu da seção de projetos: desfoque + tinta leve numa camada fixa única (mais leve que desfocar cada card)
+  const fogOpacity = useTransform(worksProgress, [0, 1], [0, 1])
   // 滚动渐暗：离开首屏后压暗 3D 场景，保证履历文字可读
   const scrimOpacity = useTransform(scrollY, [0, 520], [0, 0.4])
   // 首屏滚动提示随之淡出
@@ -168,12 +166,18 @@ export default function App() {
       {/* 作品区固定蒙层：仅压暗（减半），模糊先注释掉 */}
       <motion.div
         className="stage-fog"
-        style={{ background: 'rgb(var(--deep-rgb))', opacity: fogOpacity }}
+        style={{ opacity: fogOpacity }}
         aria-hidden="true"
       />
 
       {/* 固定磨砂右轨（进入履历区淡入） */}
-      <motion.div className="glass-rail" style={{ opacity: railOpacity }} aria-hidden="true" />
+      {/* Vidro da direita: na trajetória ocupa a faixa do texto; ao entrar nos projetos
+          (--rail-p de 0 → 1) se alarga para a esquerda até cobrir a tela inteira */}
+      <motion.div
+        className="glass-rail"
+        style={{ opacity: railOpacity, ['--rail-p' as string]: worksProgress }}
+        aria-hidden="true"
+      />
 
       {/* 首屏底部渐变底色，滚动后淡出 —— 暂时注释查看效果 */}
       {/* <motion.div

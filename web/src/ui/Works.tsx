@@ -327,14 +327,13 @@ export default function Works({ lang, innerRef }: { lang: 'en' | 'pt'; innerRef:
   }, [active])
 
   return (
-    <section className="works" lang={lang} ref={innerRef}>
+    <section className="works" lang={lang} ref={innerRef} aria-label={data.title}>
       <div
         className="wk-gallery"
         ref={galleryRef}
         style={{ height: `calc(100vh + ${scrollRange}px)` }}
       >
         <div className="wk-gallery-sticky">
-          <span className="wk-gallery-title">{data.title}</span>
 
           <motion.div className="wk-track" ref={trackRef} style={{ x }}>
             {sections.map((s) => (
