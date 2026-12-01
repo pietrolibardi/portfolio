@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type Ref } from 'react'
 import { createPortal } from 'react-dom'
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useTransform, useDragControls } from 'framer-motion'
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
@@ -142,6 +142,34 @@ function WorkDetail({
   // 副标题不含年份；标签单独做 badge 展示
   const sub = doc ? [doc.role, doc.year].filter(Boolean).join('  ·  ') : ''
 
+  // Celular: o detalhe vira uma folha presa à base e às laterais (bottom sheet), que sobe
+  // de baixo e fecha ao ser arrastada para baixo pela alça do topo
+  const [isSheet] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
+  )
+  const dragControls = useDragControls()
+  const motionProps = isSheet
+    ? {
+        initial: { y: '100%' },
+        animate: { y: 0 },
+        exit: { y: '100%' },
+        transition: { duration: 0.4, ease: EASE },
+        drag: 'y' as const,
+        dragControls,
+        dragListener: false,
+        dragConstraints: { top: 0, bottom: 0 },
+        dragElastic: { top: 0, bottom: 0.7 },
+        onDragEnd: (_: unknown, info: { offset: { y: number }; velocity: { y: number } }) => {
+          if (info.offset.y > 120 || info.velocity.y > 600) onClose()
+        },
+      }
+    : {
+        initial: { opacity: 0, scale: 0.985, y: 8 },
+        animate: { opacity: 1, scale: 1, y: 0 },
+        exit: { opacity: 0, scale: 0.99, y: 6 },
+        transition: { duration: 0.42, ease: EASE },
+      }
+
   // Cabeçalho fixo: mostra o título compacto quando o título grande passa por baixo dele
   const BAR_H = 64
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -172,15 +200,21 @@ function WorkDetail({
         onClick={onClose}
       />
       <motion.div
-        className="wk-detail"
-        initial={{ opacity: 0, scale: 0.985, y: 8 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.99, y: 6 }}
-        transition={{ duration: 0.42, ease: EASE }}
+        className={`wk-detail${isSheet ? ' is-sheet' : ''}`}
+        {...motionProps}
         role="dialog"
         aria-modal="true"
         aria-label={title}
       >
+        {isSheet && (
+          <div
+            className="wk-detail-grab"
+            onPointerDown={(e) => dragControls.start(e)}
+            aria-hidden="true"
+          >
+            <span className="wk-detail-grab-pill" />
+          </div>
+        )}
         <div className={`wk-detail-bar${pinned ? ' is-pinned' : ''}`}>
           <span className="wk-detail-bar-title" aria-hidden="true">
             {title}

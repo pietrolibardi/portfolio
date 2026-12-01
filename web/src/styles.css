@@ -1545,6 +1545,42 @@ canvas {
     display: block;
   }
 
+  /* Detalhe do projeto como bottom sheet: preso à base e às laterais, cantos arredondados
+     só em cima, alça para arrastar e fechar. Deixa uma faixa do fundo visível no topo. */
+  .wk-detail.is-sheet {
+    inset: auto 0 0 0;
+    height: calc(100dvh - 48px);
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.35);
+    padding-bottom: env(safe-area-inset-bottom);
+    touch-action: pan-y;
+  }
+  .wk-detail-grab {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+    touch-action: none;
+  }
+  .wk-detail-grab-pill {
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(var(--ink-rgb), 0.28);
+  }
+  .wk-detail.is-sheet .wk-detail-bar {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+
   /* 2) 作品集：由「竖滚 pin + 横移」改为上下堆叠的普通滚动 */
   .wk-gallery {
     height: auto !important; /* 覆盖内联 calc(100vh + range) */
